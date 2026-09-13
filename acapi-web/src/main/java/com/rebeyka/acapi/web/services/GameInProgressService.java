@@ -47,7 +47,7 @@ public class GameInProgressService {
 		Player player = game.find().player(playerId);
 		Play play = game.find().play(player, playId);
 		List<Playable> targets = game.find().playables(targetIds);
-		game.declarePlay(play, targets, false);
+		game.declarePlay(player, play, targets);
 		return gameDtoBuilder.fromGame(game);
 	}
 	
