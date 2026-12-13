@@ -7,11 +7,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
+import org.springframework.boot.jackson.autoconfigure.JsonMapperBuilderCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.hateoas.EntityModel;
 import org.springframework.hateoas.Link;
 import org.springframework.hateoas.server.RepresentationModelAssembler;
-import org.springframework.http.converter.json.Jackson2ObjectMapperBuilder;
 import org.springframework.stereotype.Component;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -50,8 +50,9 @@ public class GameDTOAssembler implements RepresentationModelAssembler<GameDTO, E
 	}
 	
 	@Bean
-	public Jackson2ObjectMapperBuilder jackson2ObjectMapperBuilder() {
-		return new Jackson2ObjectMapperBuilder().mixIn(Playable.class, PlayableMixin.class).mixIn(Play.class, PlayMixin.class);
+	public JsonMapperBuilderCustomizer jacksonJsonMapperBuilderCustomizer() {
+		return builder -> builder.addMixIn(Playable.class, PlayableMixin.class)
+				.addMixIn(Play.class, PlayMixin.class);
 	}
 	
 	public static abstract class PlayableMixin {
